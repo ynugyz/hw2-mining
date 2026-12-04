@@ -1,0 +1,371 @@
+{
+  "data_integrity": {
+    "bank_customers_sha256": "b82ef3124080469b7f208e246f08b6de66bc2a057e0aa84d6eea481716d578da",
+    "transactions_sha256": "d75b97c8cd27739cd4912333cf7ebdd97192fc75834386fe78037fc57868521e",
+    "customers": 200,
+    "transactions": 1060,
+    "default_count": 30,
+    "default_rate": 0.15,
+    "missing_age": 8,
+    "missing_city": 5,
+    "is_fraud_excluded": true,
+    "leakage_cols_excluded": [
+      "customer_id",
+      "risk_level"
+    ]
+  },
+  "classification": {
+    "train_size": 140,
+    "test_size": 60,
+    "test_defaults": 9,
+    "majority_baseline_accuracy": 0.85,
+    "models": {
+      "决策树 (depth=4)": {
+        "test_accuracy": 0.9,
+        "test_precision": 0.6154,
+        "test_recall": 0.8889,
+        "test_f1": 0.7273,
+        "test_roc_auc": 0.939,
+        "test_pr_auc": 0.597,
+        "confusion_matrix": [
+          [
+            46,
+            5
+          ],
+          [
+            1,
+            8
+          ]
+        ],
+        "cv5_accuracy": 0.9,
+        "cv5_recall": 0.6667,
+        "cv5_f1": 0.6629,
+        "cv5_roc_auc": 0.873
+      },
+      "逻辑回归 (平衡权重)": {
+        "test_accuracy": 0.8833,
+        "test_precision": 0.5714,
+        "test_recall": 0.8889,
+        "test_f1": 0.6957,
+        "test_roc_auc": 0.9477,
+        "test_pr_auc": 0.8801,
+        "confusion_matrix": [
+          [
+            45,
+            6
+          ],
+          [
+            1,
+            8
+          ]
+        ],
+        "cv5_accuracy": 0.895,
+        "cv5_recall": 0.8333,
+        "cv5_f1": 0.7043,
+        "cv5_roc_auc": 0.9608
+      }
+    },
+    "depth_scan": [
+      {
+        "depth": 1,
+        "train_acc": 0.95,
+        "test_acc": 0.9167,
+        "test_f1": 0.7619
+      },
+      {
+        "depth": 2,
+        "train_acc": 0.9571,
+        "test_acc": 0.9167,
+        "test_f1": 0.7619
+      },
+      {
+        "depth": 3,
+        "train_acc": 0.9643,
+        "test_acc": 0.8833,
+        "test_f1": 0.6957
+      },
+      {
+        "depth": 4,
+        "train_acc": 0.9786,
+        "test_acc": 0.9,
+        "test_f1": 0.7273
+      },
+      {
+        "depth": 5,
+        "train_acc": 0.9857,
+        "test_acc": 0.9167,
+        "test_f1": 0.7619
+      },
+      {
+        "depth": 6,
+        "train_acc": 1.0,
+        "test_acc": 0.9,
+        "test_f1": 0.7273
+      },
+      {
+        "depth": 7,
+        "train_acc": 1.0,
+        "test_acc": 0.9,
+        "test_f1": 0.7273
+      },
+      {
+        "depth": 8,
+        "train_acc": 1.0,
+        "test_acc": 0.9,
+        "test_f1": 0.7273
+      }
+    ],
+    "dt_feature_importance": {
+      "age": 0.0539,
+      "account_age_months": 0.0,
+      "product_count": 0.0521,
+      "balance": 0.0,
+      "avg_monthly_spend": 0.0,
+      "loan_flag": 0.0193,
+      "overdue_count": 0.7695,
+      "tx_count": 0.0527,
+      "tx_amount_sum": 0.0525,
+      "evening_ratio": 0.0
+    },
+    "lr_coefficients": {
+      "age": 0.1838,
+      "account_age_months": -0.388,
+      "product_count": -0.3443,
+      "balance": 0.8329,
+      "avg_monthly_spend": 0.0804,
+      "loan_flag": 0.4538,
+      "overdue_count": 3.2915,
+      "tx_count": 0.3906,
+      "tx_amount_sum": -0.5974,
+      "evening_ratio": -0.3826
+    }
+  },
+  "clustering": {
+    "features": [
+      "balance",
+      "avg_monthly_spend",
+      "product_count",
+      "overdue_count"
+    ],
+    "selected_k": 4,
+    "ari_vs_unscaled": 0.0063,
+    "k_scan": [
+      {
+        "k": 1,
+        "sse": 800.0,
+        "silhouette": null
+      },
+      {
+        "k": 2,
+        "sse": 644.69,
+        "silhouette": 0.1987
+      },
+      {
+        "k": 3,
+        "sse": 513.81,
+        "silhouette": 0.2281
+      },
+      {
+        "k": 4,
+        "sse": 434.33,
+        "silhouette": 0.2275
+      },
+      {
+        "k": 5,
+        "sse": 366.21,
+        "silhouette": 0.2405
+      },
+      {
+        "k": 6,
+        "sse": 317.67,
+        "silhouette": 0.2491
+      },
+      {
+        "k": 7,
+        "sse": 280.11,
+        "silhouette": 0.2642
+      },
+      {
+        "k": 8,
+        "sse": 257.21,
+        "silhouette": 0.2612
+      },
+      {
+        "k": 9,
+        "sse": 236.66,
+        "silhouette": 0.2591
+      }
+    ],
+    "profiles": [
+      {
+        "cluster": 0,
+        "name": "高消费少产品潜力群",
+        "count": 52,
+        "balance_mean": 238836.39,
+        "spend_mean": 23983.04,
+        "product_mean": 2.81,
+        "overdue_mean": 0.46,
+        "loan_rate": 0.5385,
+        "default_rate": 0.1346,
+        "default_count": 7,
+        "z_scores": {
+          "balance": -0.073,
+          "avg_monthly_spend": 0.978,
+          "product_count": -0.74,
+          "overdue_count": -0.129
+        },
+        "lof_alert_customers": 3,
+        "lof_alert_rate": 0.0577
+      },
+      {
+        "cluster": 1,
+        "name": "低消费基础存量群",
+        "count": 58,
+        "balance_mean": 243863.76,
+        "spend_mean": 6984.69,
+        "product_mean": 2.91,
+        "overdue_mean": 0.41,
+        "loan_rate": 0.5,
+        "default_rate": 0.1207,
+        "default_count": 7,
+        "z_scores": {
+          "balance": -0.04,
+          "avg_monthly_spend": -0.973,
+          "product_count": -0.692,
+          "overdue_count": -0.175
+        },
+        "lof_alert_customers": 6,
+        "lof_alert_rate": 0.1034
+      },
+      {
+        "cluster": 2,
+        "name": "高余额高逾期警示群",
+        "count": 20,
+        "balance_mean": 298908.57,
+        "spend_mean": 16233.57,
+        "product_mean": 5.45,
+        "overdue_mean": 3.05,
+        "loan_rate": 0.7,
+        "default_rate": 0.8,
+        "default_count": 16,
+        "z_scores": {
+          "balance": 0.326,
+          "avg_monthly_spend": 0.089,
+          "product_count": 0.447,
+          "overdue_count": 2.372
+        },
+        "lof_alert_customers": 2,
+        "lof_alert_rate": 0.1
+      },
+      {
+        "cluster": 3,
+        "name": "多产品低逾期核心群",
+        "count": 70,
+        "balance_mean": 248964.81,
+        "spend_mean": 15927.82,
+        "product_mean": 6.67,
+        "overdue_mean": 0.14,
+        "loan_rate": 0.4857,
+        "default_rate": 0.0,
+        "default_count": 0,
+        "z_scores": {
+          "balance": -0.006,
+          "avg_monthly_spend": 0.054,
+          "product_count": 0.995,
+          "overdue_count": -0.437
+        },
+        "lof_alert_customers": 4,
+        "lof_alert_rate": 0.0571
+      }
+    ]
+  },
+  "anomaly_lof": {
+    "n_neighbors": 20,
+    "features": [
+      "amount",
+      "txn_hour",
+      "daily_cnt"
+    ],
+    "threshold_balance": [
+      {
+        "quantile": "97.0%",
+        "threshold": 1.685,
+        "flagged_tx": 32,
+        "flagged_customers": 24,
+        "flagged_amount": 453872.52,
+        "amount_share": 0.2357,
+        "early_01_04_count": 15
+      },
+      {
+        "quantile": "98.5%",
+        "threshold": 2.8954,
+        "flagged_tx": 16,
+        "flagged_customers": 15,
+        "flagged_amount": 429286.56,
+        "amount_share": 0.2229,
+        "early_01_04_count": 15
+      },
+      {
+        "quantile": "99.5%",
+        "threshold": 21.265,
+        "flagged_tx": 6,
+        "flagged_customers": 6,
+        "flagged_amount": 115441.93,
+        "amount_share": 0.0599,
+        "early_01_04_count": 6
+      }
+    ],
+    "top5_suspicious": [
+      {
+        "txn_id": "T0038",
+        "customer_id": "C0057",
+        "txn_hour": 1,
+        "amount": 17771.47,
+        "channel": "APP",
+        "merchant_type": "转账",
+        "lof_score": 26.3981,
+        "cluster_name": "高消费少产品潜力群"
+      },
+      {
+        "txn_id": "T0167",
+        "customer_id": "C0061",
+        "txn_hour": 3,
+        "amount": 16553.09,
+        "channel": "网银",
+        "merchant_type": "转账",
+        "lof_score": 26.3599,
+        "cluster_name": "多产品低逾期核心群"
+      },
+      {
+        "txn_id": "T0060",
+        "customer_id": "C0190",
+        "txn_hour": 2,
+        "amount": 17748.48,
+        "channel": "网银",
+        "merchant_type": "转账",
+        "lof_score": 26.1505,
+        "cluster_name": "低消费基础存量群"
+      },
+      {
+        "txn_id": "T0453",
+        "customer_id": "C0127",
+        "txn_hour": 2,
+        "amount": 20127.37,
+        "channel": "APP",
+        "merchant_type": "转账",
+        "lof_score": 24.516,
+        "cluster_name": "高余额高逾期警示群"
+      },
+      {
+        "txn_id": "T0042",
+        "customer_id": "C0083",
+        "txn_hour": 3,
+        "amount": 22528.52,
+        "channel": "网银",
+        "merchant_type": "购物",
+        "lof_score": 21.3655,
+        "cluster_name": "多产品低逾期核心群"
+      }
+    ]
+  }
+}
