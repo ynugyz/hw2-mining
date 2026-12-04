@@ -11,7 +11,7 @@
 | [`hw2-report.md`](hw2-report.md) | **正式分析报告**（完整覆盖：问题与目标、方法与过程、结果表图、≤3 行经理建议、局限与改进、AI 使用记录、学术诚信声明） |
 | [`src/mining_pipeline.py`](src/mining_pipeline.py) | 一键可复现数据挖掘主脚本（预处理、决策树 vs 逻辑回归、KMeans 分群、LOF 异常检测与全部出图） |
 | [`prompts/hw2_five_finger_prompt.md`](prompts/hw2_five_finger_prompt.md) | 五指起点指令全文与迭代核验留痕 |
-| [`docs/deliverable_sketch.png`](docs/deliverable_sketch.png) | 终点导向设计草图（报告与交付物蓝图） |
+| [`docs/handdrawn_sketch.jpg`](docs/handdrawn_sketch.jpg) | **亲手纸笔设计草图照片**（另附电子流程图 [`docs/deliverable_sketch.png`](docs/deliverable_sketch.png)） |
 | [`outputs/`](outputs/) | 4 张 150 dpi 中文高清结果图（`fig1`–`fig4`）、完整指标 JSON（`metrics_summary.json`）及 98.5% 预警名单（`suspicious_transactions_top.csv`） |
 | [`data/`](data/) | 原始只读数据 `bank_customers.csv`、`transactions.csv` |
 
